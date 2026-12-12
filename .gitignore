@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 下載中的暫存檔
+*.part
+
+# TDCS 原始壓縮檔（159 MB）：可用 scripts/05_download_tdcs.py 重新下載
+data/raw/tdcs/
+
+# 系統檔
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*

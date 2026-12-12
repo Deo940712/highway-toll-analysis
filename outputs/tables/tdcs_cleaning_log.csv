@@ -1,0 +1,3 @@
+﻿dataset,days,raw_rows,removed_off_date,removed_duplicates,removed_null_or_negative,rows_kept,speed_zero_with_volume_set_missing,incomplete_days,flagged_gantry_days_zero_run
+M03A,31,15132960,0,0,0,15132960,0,0,4.0
+M05A,31,18793440,0,0,0,18793440,50827,0,

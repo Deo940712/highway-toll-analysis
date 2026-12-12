@@ -1,0 +1,24 @@
+# A 資料工程程式
+
+在專案根目錄依序執行（Python 3.11，套件見 `requirements.txt`）：
+
+```
+# 電子收費報表（約 30 秒）
+python scripts/01_read_etc_reports.py     # 讀 1,716 張 xls → data/processed/etc_long_raw.parquet
+python scripts/02_standardize_etc.py      # 清洗、標準化 → etc_tidy.parquet、etc_monthly.parquet
+python scripts/03_quality_check_etc.py    # 27 項品質檢核 → outputs/tables/etc_qc_checks.csv
+python scripts/04_eda_etc.py              # 趨勢圖表 → outputs/figures/A_fig1–6、outputs/tables/eda_*.csv
+
+# TDCS 門架資料（下載約 160 MB；處理約 2 分鐘）
+python -I scripts/05_download_tdcs.py     # 下載 M03A、M05A 2024-05-25～06-24 → data/raw/tdcs/
+python -I scripts/06_clean_tdcs.py        # 清洗、分區 Parquet、每日檢核 → data/processed/tdcs/
+python -I scripts/07_baseline_eda_tdcs.py # 基準表與圖 → data/processed/baseline.parquet、A_fig7–9
+```
+
+- 原始報表放在 `data/raw/etc_reports/{年}年/{年月}/`（資料夾「00」為全年）。
+- TDCS 公開歷史檔最早為 2021-06-22。要下載其他期間或 M06A：
+  `python -I scripts/05_download_tdcs.py --datasets M06A --start 2024-06-08 --end 2024-06-10`
+  （06、07 目前只處理 M03A、M05A。）已下載的檔案會略過。
+- 日別：有 D 的 `data/raw/calendar.csv`（欄位 日期、是否假日、連假名稱、連假第幾天）就用它，否則用 06 內建的端午連假日期。換日期表後重跑 06、07。
+- `-I` 讓 Python 不從目前資料夾載入模組；處理下載檔時建議加上。
+- 欄位定義見 `report/附錄_資料字典.md`。

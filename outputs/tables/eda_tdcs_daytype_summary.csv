@@ -1,0 +1,4 @@
+﻿day_type,days,mean_daily_gantry_passages,median_speed_kmh,p10_speed_kmh,box_median_index
+平日,20,16759803.1,102.332,80.864,0.982
+一般假日,8,18054039.125,101.486,83.61,1.088
+連續假期,3,19722669.0,100.212,80.149,1.155
