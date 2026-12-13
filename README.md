@@ -10,7 +10,7 @@
 | 組員 | 負責 | 狀態 |
 |---|---|---|
 | A 羅德銘 | 資料工程：讀取、下載、清洗、探索性分析；第四章、第六章、資料字典；簡報「資料」段 | ✅ 完成（M06A 待 B 選定案例期間） |
-| B | 第七章瓶頸辨識、第八章彈性估計 | 待開始 |
+| B | 統計建模：瓶頸辨識（08）、價格反應估計（09）；第五、七、八章；簡報「方法與結果」段 | ✅ 初稿完成，見 [`B交接說明.md`](B交接說明.md) |
 | C | 第九章情境模擬 | 待開始 |
 | D | 文件整合、重跑驗證、日期表 `calendar.csv` | 待開始 |
 | E | 簡報整合 | 待開始 |
@@ -70,6 +70,8 @@ python scripts/04_eda_etc.py
 python -I scripts/05_download_tdcs.py
 python -I scripts/06_clean_tdcs.py
 python -I scripts/07_baseline_eda_tdcs.py
+python -I scripts/08_bottleneck.py
+python -I scripts/09_price_response.py
 ```
 
 ## 主要結果（詳見第六章）

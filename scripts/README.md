@@ -15,6 +15,13 @@ python -I scripts/06_clean_tdcs.py        # 清洗、分區 Parquet、每日檢�
 python -I scripts/07_baseline_eda_tdcs.py # 基準表與圖 → data/processed/baseline.parquet、A_fig7–9
 ```
 
+B 統計建模（需先有上面產生的 `data/processed/`，合計約 30 秒）：
+
+```
+python -I scripts/08_bottleneck.py        # 瓶頸路段、分群、替代時段容量 → outputs/tables/B_*、B_fig1–4
+python -I scripts/09_price_response.py    # 國3八折 DID／DDD、05:00 斷點、彈性表 → B_elasticity_results.csv、B_fig5–8
+```
+
 - 原始報表放在 `data/raw/etc_reports/{年}年/{年月}/`（資料夾「00」為全年）。
 - TDCS 公開歷史檔最早為 2021-06-22。要下載其他期間或 M06A：
   `python -I scripts/05_download_tdcs.py --datasets M06A --start 2024-06-08 --end 2024-06-10`
