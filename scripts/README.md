@@ -29,3 +29,12 @@ python -I scripts/09_price_response.py    # 國3八折 DID／DDD、05:00 斷點�
 - 日別：有 D 的 `data/raw/calendar.csv`（欄位 日期、是否假日、連假名稱、連假第幾天）就用它，否則用 06 內建的端午連假日期。換日期表後重跑 06、07。
 - `-I` 讓 Python 不從目前資料夾載入模組；處理下載檔時建議加上。
 - 欄位定義見 `report/附錄_資料字典.md`。
+
+## C 情境模擬（10–11）
+
+```
+python -I scripts/10_sim_inputs.py   # A、B 的輸出 → data/processed/sim/（約 5 秒；需先跑 08、09）
+python -I scripts/11_simulation.py   # 方案 A／B／C 模擬 → outputs/tables/C_*.csv、outputs/figures/C_fig*.png（約 1 分鐘）
+```
+
+說明、如何接 B 的結果與第九章方法見 [`simlib/README.md`](simlib/README.md)。

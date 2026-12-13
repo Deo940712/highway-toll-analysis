@@ -14,3 +14,6 @@ Thumbs.db
 desktop.ini
 .DS_Store
 ~$*
+
+# C 的模擬輸入（python -I scripts/10_sim_inputs.py 約 5 秒可重建）
+data/processed/sim/
