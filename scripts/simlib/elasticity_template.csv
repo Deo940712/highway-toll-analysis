@@ -1,0 +1,4 @@
+segment_id,period,vehicle_type,lower,estimate,upper
+ALL,peak,ALL,-0.25,-0.08,-0.03
+ALL,offpeak,ALL,-0.20,-0.06,-0.02
+ALL,peak,42,-0.10,-0.03,-0.01
