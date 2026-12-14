@@ -12,8 +12,8 @@
 | A 羅德銘 | 資料工程：讀取、下載、清洗、探索性分析；第四章、第六章、資料字典；簡報「資料」段 | ✅ 完成（M06A 待 B 選定案例期間） |
 | B | 統計建模：瓶頸辨識（08）、價格反應估計（09）；第五、七、八章；簡報「方法與結果」段 | ✅ 初稿完成，見 [`B交接說明.md`](B交接說明.md) |
 | C | 模擬與視覺化：調價優先順序與情境模擬（10、11）；第九章、第五章 5.5 節 | ✅ 初稿完成，見 [`scripts/simlib/README.md`](scripts/simlib/README.md) |
-| D | 文件整合、重跑驗證、日期表 `calendar.csv` | 待開始 |
-| E | 簡報整合 | 待開始 |
+| D | 文件整合、重跑驗證、日期表 `calendar.csv` | 進行中（已完成 `calendar.csv`） |
+| E | 實務與簡報：方案評估比較（12）；第十、十一章；簡報第 5 段與整合 | ✅ 程式與報告初稿完成，見 [`E交接說明.md`](E交接說明.md)（簡報整合待收齊各段） |
 
 ## 資料內容
 
@@ -74,6 +74,7 @@ python -I scripts/08_bottleneck.py
 python -I scripts/09_price_response.py
 python -I scripts/10_sim_inputs.py
 python -I scripts/11_simulation.py
+python -I scripts/12_evaluation.py
 ```
 
 ## 主要結果（詳見第六章）

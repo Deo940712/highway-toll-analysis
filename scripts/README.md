@@ -38,3 +38,11 @@ python -I scripts/11_simulation.py   # 方案 A／B／C 模擬 → outputs/table
 ```
 
 說明、如何接 B 的結果與第九章方法見 [`simlib/README.md`](simlib/README.md)。
+
+## E 方案評估與試辦篩選（12）
+
+```
+python -I scripts/12_evaluation.py   # 讀 outputs/tables/B_*、C_* → outputs/tables/E_*.csv、outputs/figures/E_fig*.png（約 3 秒）
+```
+
+只讀取既有分析輸出表，不更動 `data/raw/` 與 `data/processed/`；若前置程式重跑更新表格，重新執行本檔即可更新第十章與簡報第 5 段所需表格與圖表。
