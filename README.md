@@ -1,6 +1,8 @@
 # 以價制量：國道價格敏感度與差異化收費策略
 
-期末報告的共用資料與程式庫。目前已完成 **A 資料工程**的部分：電子收費報表與 TDCS 門架資料的讀取、清洗、品質檢核和探索性分析，以及報告第四章、第六章、資料字典與簡報第 2 段。
+期末報告的共用資料與程式庫：電子收費報表與 TDCS 門架資料的清洗（A）、瓶頸辨識與價格反應估計（B）、差異化收費情境模擬（C）、日期表（D）、方案評估與試辦流程（E），以及報告各章與簡報講稿。
+
+全部程式的執行順序、輸入輸出，以及報告圖表由哪支程式產生，見 [`report/附錄_程式說明.md`](report/附錄_程式說明.md)。
 
 > **組員第一次進來請先看 [`交接說明.md`](交接說明.md)**：內有各自要拿的檔案、讀取範例和使用注意事項。
 > 分工與執行步驟見 `國道收費分析_期末報告分工與執行步驟.pdf`。
@@ -11,7 +13,7 @@
 |---|---|---|
 | A 羅德銘 | 資料工程：讀取、下載、清洗、探索性分析；第四章、第六章、資料字典；簡報「資料」段 | ✅ 完成（M06A 待 B 選定案例期間） |
 | B | 統計建模：瓶頸辨識（08）、價格反應估計（09）；第五、七、八章；簡報「方法與結果」段 | ✅ 初稿完成，見 [`B交接說明.md`](B交接說明.md) |
-| C | 模擬與視覺化：調價優先順序與情境模擬（10、11）；第九章、第五章 5.5 節；簡報第 4 段 | ✅ 初稿完成，見 [`scripts/simlib/README.md`](scripts/simlib/README.md) |
+| C | 模擬與視覺化：調價優先順序與情境模擬（10、11）；第九章、第五章 5.5 節、附錄程式說明；簡報第 4 段 | ✅ 初稿完成（01–12 已重跑驗證），見 [`scripts/simlib/README.md`](scripts/simlib/README.md) |
 | D | 文件整合、重跑驗證、日期表 `calendar.csv` | 進行中（已完成 `calendar.csv`） |
 | E | 實務與簡報：方案評估比較（12）；第十、十一章；簡報第 5 段與整合 | ✅ 程式與報告初稿完成，見 [`E交接說明.md`](E交接說明.md)（簡報整合待收齊各段） |
 
@@ -33,13 +35,14 @@
 ├── requirements.txt
 ├── data/
 │   ├── raw/etc_reports/     原始電子收費報表（依年／年月分資料夾）
+│   ├── raw/calendar.csv     假日與政策日期表（D01 產生）
 │   ├── raw/tdcs/            TDCS 原始壓縮檔（不在 repo，執行 05 下載）
-│   └── processed/           清洗後的 Parquet，直接讀這裡
-├── scripts/                 01–07 處理程式，執行順序見 scripts/README.md
+│   └── processed/           清洗後的 Parquet，直接讀這裡（sim/ 為模擬輸入，不在 repo，執行 10 重建）
+├── scripts/                 01–12、D01 處理程式；simlib/ 為情境模擬模組；說明見 scripts/README.md
 ├── outputs/
-│   ├── figures/             圖 A_fig1–9
-│   └── tables/              品質檢核、清洗紀錄、探索性分析表（csv）
-├── report/                  第四章、第六章、附錄資料字典（Markdown）
+│   ├── figures/             圖 A_fig1–9、B_fig1–8、C_fig1–8、E_fig1–2
+│   └── tables/              檢核、清洗紀錄與各章結果表（A：etc_*／eda_*／tdcs_*；B_*；C_*；E_*）
+├── report/                  第四～十一章、附錄資料字典、附錄程式說明（Markdown）
 └── slides/                  簡報第 2–4 段：投影片、講稿、問答
 ```
 
@@ -60,13 +63,14 @@ base = pd.read_parquet("data/processed/baseline.parquet")           # 門架 × 
 spd = pd.read_parquet("data/processed/tdcs/m05a_15min")             # 逐日 15 分鐘路段車速
 ```
 
-要從頭重跑（Python 3.11；全部約 3 分鐘，會下載約 160 MB）：
+要從頭重跑（Python 3.11 以上；下載約 160 MB，其餘合計約 5 分鐘）：
 
 ```
 python scripts/01_read_etc_reports.py
 python scripts/02_standardize_etc.py
 python scripts/03_quality_check_etc.py
 python scripts/04_eda_etc.py
+python -I scripts/D01_calendar.py
 python -I scripts/05_download_tdcs.py
 python -I scripts/06_clean_tdcs.py
 python -I scripts/07_baseline_eda_tdcs.py
@@ -77,7 +81,7 @@ python -I scripts/11_simulation.py
 python -I scripts/12_evaluation.py
 ```
 
-## 主要結果（詳見第六章）
+## 資料清洗的主要結果（詳見第六章）
 
 - 1,716 張報表全數讀入，27 項品質檢核中 22 項完全通過，其餘差異都已查明是原始報表本身的狀況。
 - 重算結果與期中報告一致，並修正兩處：107 年短途占比剔除 10 月異常後為 35.6%，103 年 eTag 占比補為 93.7%。
