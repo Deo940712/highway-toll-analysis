@@ -255,7 +255,7 @@ def _group_stats(g, prefix):
 
 def summarize(df, cc, label, case):
     # 加價流失、但沒有移到相鄰時段的車次（改道或取消），以年平均每日計
-    lost_day = ((df.lost - df.shift_in) * df.days).sum() / 365
+    lost_day = ((df.lost - df.shift_in) * df.days).sum() / sum(C.DAYS_PER_YEAR.values())
     out = dict(方案=label, 彈性情境=case,
                年收入_億元=round(df.rev1.sum() / 1e8, 2),
                收入變化率=round(df.rev1.sum() / df.rev0.sum() - 1, 4))

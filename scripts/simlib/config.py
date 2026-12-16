@@ -37,8 +37,26 @@ REVENUE_FACTOR = 1.0
 # 小客車當量（換算容量用）：與 B 的 08_bottleneck.py 相同，全組一致
 PCU = {31: 1.0, 32: 1.0, 41: 1.5, 42: 1.5, 5: 2.0}
 
-# 一年中各日型的天數（D 的日期表完成後改成實際天數）
-DAYS_PER_YEAR = {"平日": 245, "一般假日": 98, "連續假期": 22}
+# 一年中各日型的天數：由 D 的日期表（data/raw/calendar.csv）計算收入校正年度（113 年）的天數
+# 113 年為平日 251、一般假日 100、連續假期 15（共 366 天）；找不到日期表時用此值
+CALENDAR_YEAR = "2024"
+_DAYS_FALLBACK = {"平日": 251, "一般假日": 100, "連續假期": 15}
+
+
+def _days_per_year():
+    import csv
+    path = ROOT / "data" / "raw" / "calendar.csv"
+    if not path.exists():
+        return dict(_DAYS_FALLBACK)
+    days = {k: 0 for k in _DAYS_FALLBACK}
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["日期"].startswith(CALENDAR_YEAR) and r["日別"] in days:
+                days[r["日別"]] += 1
+    return days if sum(days.values()) >= 365 else dict(_DAYS_FALLBACK)
+
+
+DAYS_PER_YEAR = _days_per_year()
 
 # ---- 容量與自由車速（10 由 TDCS 估計）--------------------------------------------
 CONGESTED_SPEED = 60    # 時速低於此值視為壅塞（與瓶頸門檻相同）
