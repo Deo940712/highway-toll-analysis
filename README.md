@@ -11,7 +11,7 @@
 
 | 組員 | 負責 | 狀態 |
 |---|---|---|
-| A 羅德銘 | 資料工程：讀取、下載、清洗、探索性分析；第四章、第六章、資料字典；簡報「資料」段 | ✅ 完成（M06A 待 B 選定案例期間） |
+| A 羅德銘 | 資料工程：讀取、下載、清洗、探索性分析；第四章、第六章、資料字典；簡報「資料」段 | ✅ 完成（含交流道名稱對照；M06A 不下載，理由見第四章 4.3.3） |
 | B | 統計建模：瓶頸辨識（08）、價格反應估計（09）；第五、七、八章；簡報「方法與結果」段 | ✅ 初稿完成，見 [`B交接說明.md`](B交接說明.md) |
 | C | 模擬與視覺化：調價優先順序與情境模擬（10、11）；第九章、第五章 5.5 節、附錄程式說明；簡報第 4 段 | ✅ 初稿完成（01–12 已重跑驗證），見 [`scripts/simlib/README.md`](scripts/simlib/README.md) |
 | D | 文件整合、重跑驗證、日期表 `calendar.csv` | 進行中（已完成 `calendar.csv`） |
@@ -25,6 +25,7 @@
 | TDCS M03A 門架 5 分鐘流量 | 2024-05-25～06-24（31 天，含 113 年端午連假） | 1,513 萬筆 | `data/processed/tdcs/m03a_{5min,15min,1h}/` |
 | TDCS M05A 路段 5 分鐘車速 | 同上 | 1,879 萬筆 | `data/processed/tdcs/m05a_{5min,15min,1h}/` |
 | 路段 × 時段交通基準表 | 由上兩者彙整 | 339 個門架、195 萬列 | `data/processed/baseline.parquet` |
+| 門架 → 交流道名稱對照 | TDCS 門架基本資料 ETag.xml（版本 25.12.1） | 339 個門架、327 個主線路段 | `data/processed/tdcs/gantry_interchange.parquet`、`outputs/tables/segment_interchange.csv` |
 
 每個欄位的定義、單位和範例都在 [`report/附錄_資料字典.md`](report/附錄_資料字典.md)。
 
@@ -37,8 +38,9 @@
 │   ├── raw/etc_reports/     原始電子收費報表（依年／年月分資料夾）
 │   ├── raw/calendar.csv     假日與政策日期表（D01 產生）
 │   ├── raw/tdcs/            TDCS 原始壓縮檔（不在 repo，執行 05 下載）
+│   ├── raw/tdcs_meta/       TDCS 門架基本資料 ETag.xml（交流道名稱來源）
 │   └── processed/           清洗後的 Parquet，直接讀這裡（sim/ 為模擬輸入，不在 repo，執行 10 重建）
-├── scripts/                 01–12、D01 處理程式；simlib/ 為情境模擬模組；說明見 scripts/README.md
+├── scripts/                 01–12、A01、D01 處理程式；simlib/ 為情境模擬模組；說明見 scripts/README.md
 ├── outputs/
 │   ├── figures/             圖 A_fig1–9、B_fig1–8、C_fig1–8、E_fig1–2
 │   └── tables/              檢核、清洗紀錄與各章結果表（A：etc_*／eda_*／tdcs_*；B_*；C_*；E_*）
@@ -74,6 +76,7 @@ python -I scripts/D01_calendar.py
 python -I scripts/05_download_tdcs.py
 python -I scripts/06_clean_tdcs.py
 python -I scripts/07_baseline_eda_tdcs.py
+python -I scripts/A01_gantry_interchange.py
 python -I scripts/08_bottleneck.py
 python -I scripts/09_price_response.py
 python -I scripts/10_sim_inputs.py

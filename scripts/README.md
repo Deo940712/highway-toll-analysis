@@ -20,6 +20,9 @@ python -I scripts/D01_calendar.py         # 假日與政策日期表 → data/ra
 python -I scripts/05_download_tdcs.py     # 下載 M03A、M05A 2024-05-25～06-24 → data/raw/tdcs/
 python -I scripts/06_clean_tdcs.py        # 清洗、分區 Parquet、每日檢核 → data/processed/tdcs/
 python -I scripts/07_baseline_eda_tdcs.py # 基準表與圖 → data/processed/baseline.parquet、A_fig7–9
+
+# 交流道名稱對照（需先跑 06；ETag.xml 已在 repo，約 3 秒）
+python -I scripts/A01_gantry_interchange.py # → data/processed/tdcs/gantry_interchange.parquet、outputs/tables/segment_interchange.csv
 ```
 
 ## B 統計建模（08–09）
