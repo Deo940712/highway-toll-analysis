@@ -315,7 +315,7 @@ def main():
     ax.axvline(k_best, color=INK2, lw=1, ls=":")
     ax.text(k_best + 0.1, ax.get_ylim()[1] * 0.98, f"選定 k = {k_best}", va="top", fontsize=9.5, color=INK2)
     ax.set_xlabel("群數 k"); ax.set_ylabel("平均輪廓係數"); ax.legend()
-    ax.set_title("圖 B1　群數選擇：輪廓係數")
+    ax.set_title("群數選擇：輪廓係數")
     save(fig, "B_fig1_silhouette.png")
 
     # ---- 圖 B2：各群三種日別的 24 小時壅塞指數曲線
@@ -329,7 +329,7 @@ def main():
     axes[0].set_ylabel("壅塞指數＝1－車速／自由車速")
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=len(l), bbox_to_anchor=(0.5, -0.1), fontsize=10)
-    fig.suptitle("圖 B2　各群路段的 24 小時壅塞指數（群中心）", fontsize=13, fontweight="bold", y=1.03)
+    fig.suptitle("各群路段的 24 小時壅塞指數（群中心）", fontsize=13, fontweight="bold", y=1.03)
     save(fig, "B_fig2_cluster_profiles.png")
 
     # ---- 圖 B3：瓶頸位置（各路線方向 × 里程，最大重現率）
@@ -345,7 +345,7 @@ def main():
         ax.set_ylabel("單小時最大壅塞重現率")
     axes[1, 0].set_xlabel("里程（km）"); axes[1, 1].set_xlabel("里程（km）")
     axes[0, 1].legend(loc="upper right", fontsize=9)
-    fig.suptitle(f"圖 B3　各路段壅塞重現率（車速 < {THRESH:.0f} km/h）；虛線為瓶頸門檻 0.5",
+    fig.suptitle(f"各路段壅塞重現率（車速 < {THRESH:.0f} km/h）；虛線為瓶頸門檻 0.5",
                  fontsize=13, fontweight="bold", y=1.01)
     save(fig, "B_fig3_recurrence_map.png")
 
@@ -359,7 +359,7 @@ def main():
     ax.set_yticks(y); ax.set_yticklabels([f"{l}｜{d}｜{s}" for l, d, s in zip(top.label, top.day_type, top.peak_spans)], fontsize=8.5)
     ax.set_xlabel("流量／容量代理值（PCU）")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.09), ncol=2, fontsize=9.5)
-    ax.set_title("圖 B4　瓶頸時段與鄰近時段的容量利用率")
+    ax.set_title("瓶頸時段與鄰近時段的容量利用率")
     save(fig, "B_fig4_shift_capacity.png")
 
 

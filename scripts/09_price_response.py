@@ -346,7 +346,7 @@ def design_route(v, g, rest):
     ax.scatter(es.date, es.coef, c=np.where(es.hol, C2, C1), s=36, zorder=2)
     ax.set_ylabel("國3八折路段相對國1（log 點）")
     ax.set_xticks(es.date[::3]); ax.set_xticklabels([f"{d:%m/%d}" for d in es.date[::3]])
-    ax.set_title("圖 B5　事件研究：國3八折路段相對國1的每日差異（收費時段 5–24 時）")
+    ax.set_title("事件研究：國3八折路段相對國1的每日差異（收費時段 5–24 時）")
     ax.annotate("端午連假\n（國3八折）", xy=(HOLIDAY[1], es.loc[es.hol, "coef"].max()),
                 xytext=(HOLIDAY[1] + pd.Timedelta(days=3), es.loc[es.hol, "coef"].max()),
                 color=C2, fontsize=10, va="center", arrowprops=dict(arrowstyle="->", color=C2))
@@ -359,7 +359,7 @@ def design_route(v, g, rest):
     ax.axvline(b, color=C2, lw=2.5, label=f"端午連假 DID β = {b:.3f}")
     ax.axvline(b2, color=C4, lw=2, ls="--", label=f"端午連假 DDD β = {b2:.3f}")
     ax.set_xlabel("係數 β（log 點）"); ax.set_ylabel("組數"); ax.legend(fontsize=9, loc="upper left")
-    ax.set_title(f"圖 B6　安慰劑檢定（DID 置換 p = {p_perm:.3f}）")
+    ax.set_title(f"安慰劑檢定（DID 置換 p = {p_perm:.3f}）")
     save(fig, "B_fig6_placebo.png")
     return main, rv, rp, pl, es, p_perm
 
@@ -418,7 +418,7 @@ def design_rd(g):
     ax.set_xticks(range(-120, 121, 30))
     ax.set_xticklabels([f"{(300 + m) // 60:02d}:{(300 + m) % 60:02d}" for m in range(-120, 121, 30)])
     ax.set_ylabel("5 分鐘通過量（04:00–04:55 平均＝1）"); ax.legend(fontsize=9, loc="upper left")
-    ax.set_title("圖 B7　05:00 恢復收費前後的全國主線門架通過量")
+    ax.set_title("05:00 恢復收費前後的全國主線門架通過量")
     save(fig, "B_fig7_rd_0500.png")
     return jd, rs
 
@@ -501,7 +501,7 @@ def handoff(main, rv, rp, rs):
         ax.axvline(xv, color="#bbbbbb", lw=1, ls="--")
     ax.set_yticks(yy); ax.set_yticklabels(lab, fontsize=9)
     ax.set_xlabel("彈性（點＝估計值，線段＝95% 信賴區間）；虛線為 C 的暫定值 −0.1／−0.3／−0.5")
-    ax.set_title("圖 B8　價格彈性估計彙整")
+    ax.set_title("價格彈性估計彙整")
     save(fig, "B_fig8_elasticity.png")
     return h
 
