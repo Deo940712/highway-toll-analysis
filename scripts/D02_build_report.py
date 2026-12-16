@@ -111,6 +111,9 @@ def split_row(line):
     return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
+PAGE_UNITS = 76   # A4 版心約可放 38 個中文字（中文字寬算 2）
+
+
 def set_table_widths(text):
     """依各欄內容長度重寫表格分隔線的 - 數量，pandoc 會依比例分配欄寬（否則各欄等寬）。"""
     lines = text.splitlines()
@@ -126,15 +129,23 @@ def set_table_widths(text):
             rows = [split_row(header)] + [split_row(b) for b in body]
             aligns = split_row(sep)
             n = len(aligns)
-            widths = []
+            widths, short = [], []
             for k in range(n):
                 lens = [disp_len(r[k]) for r in rows if k < len(r)] or [3]
                 head = disp_len(rows[0][k]) if k < len(rows[0]) else 3
                 if max(lens) <= 14:            # 短欄位（數字、代號）：給足寬度，不要折行
                     w = max(lens) + 2
+                    short.append(True)
                 else:                          # 長文字欄位：依平均與最長的折衷
-                    w = max(head, 14, 0.5 * max(lens) + 0.5 * (sum(lens) / len(lens)))
+                    w = max(min(head, 24), 14, 0.5 * max(lens) + 0.5 * (sum(lens) / len(lens)))
+                    short.append(False)
                 widths.append(min(w, 60))
+            # 短欄位以實際寬度為準，長欄位只分配剩下的版面，避免短欄位被擠到折行
+            s_sum = sum(w for w, sh in zip(widths, short) if sh)
+            l_sum = sum(w for w, sh in zip(widths, short) if not sh)
+            if l_sum:
+                room = max(PAGE_UNITS - s_sum, 14 * short.count(False))
+                widths = [w if sh else max(12, w * room / l_sum) for w, sh in zip(widths, short)]
             cells = []
             for a, w in zip(aligns, widths):
                 d = "-" * max(3, round(w))
