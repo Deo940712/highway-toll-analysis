@@ -62,6 +62,7 @@ def load_calendar(dates):
         df = df.merge(c[["date", "is_holiday", "holiday_name", "holiday_day_n"]],
                       on="date", how="left")
         df["source"] = "calendar.csv"
+        df["is_holiday"] = df["is_holiday"].astype(bool)  # csv 的 1/0 轉成布林；09 用 cal.loc[cal.is_holiday] 篩選
     else:
         key = df["date"].dt.strftime("%Y-%m-%d")
         df["holiday_name"] = key.map(lambda k: BUILTIN_HOLIDAYS.get(k, (None, None))[0])
