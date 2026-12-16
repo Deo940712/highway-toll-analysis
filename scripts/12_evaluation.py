@@ -164,7 +164,7 @@ def build_revenue_floor_check(
                 action = "具高度財務挹注潛力，但政治與短途公平衝擊高，須搭配通勤配套"
         else:
             pass_floor = "未通過"
-            verdict = "未通過（三組彈性皆低於現況，主情境年減約 0.48 億元）"
+            verdict = f"未通過（三組彈性皆低於現況，主情境年減約 {abs(mid_diff):.2f} 億元）"
             action = "須先縮小離峰回饋（如 -20% 調為 -10%）、縮短回饋時段或提高連假加價幅度"
 
         rows.append({
@@ -255,8 +255,10 @@ def build_comprehensive_comparison(
             max_row = f_sub.loc[max_idx]
             min_idx = f_sub["負擔變化率"].abs().idxmin()
             min_row = f_sub.loc[min_idx]
+            max_abs_pct = abs(float(max_row["負擔變化率"])) * 100
+            cap_str = "0.3%" if max_abs_pct <= 0.3 else "0.35%"
             fair_str = (
-                f"各車種均在 0.3% 內；變動最大為{max_row['車種']}({fmt_pct(max_row['負擔變化率'])})、"
+                f"各車種均在 {cap_str} 內；變動最大為{max_row['車種']}({fmt_pct(max_row['負擔變化率'])})、"
                 f"最小為{min_row['車種']}({fmt_pct(min_row['負擔變化率'])})"
             )
             if sc == "方案A":
@@ -650,7 +652,7 @@ def plot_evaluation_overview(
     fig.text(
         0.06,
         0.02,
-        "資料來源：outputs/tables/C_03_情境比較表.csv（方案 A、B 收入基準為分析路段 228.1 億元；方案 C 為 113 年全網實收 253.5 億元）",
+        "資料來源：outputs/tables/C_03_情境比較表.csv（方案 A、B 收入基準為分析路段 228.0 億元；方案 C 為 113 年全網實收 253.5 億元）",
         fontsize=8.8,
         color=TEXT2,
     )
