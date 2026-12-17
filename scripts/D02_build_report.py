@@ -73,6 +73,15 @@ def find_chapter(prefix):
     return hits[0] if hits else None
 
 
+def apply_word_markers(text):
+    """Word 版與 Markdown 版的差異標記（GitHub 上看不到這些註解）：
+    <!-- word:omit --> … <!-- /word:omit -->：Word 版省略（細節保留在 repo 的 Markdown 完整版）。
+    <!-- word: 文字 -->：只在 Word 版出現的一段文字（例如指向完整版的說明）。"""
+    text = re.sub(r"<!--\s*word:omit\s*-->.*?<!--\s*/word:omit\s*-->\n?", "", text, flags=re.S)
+    text = re.sub(r"<!--\s*word:\s*(.*?)\s*-->", r"\1", text, flags=re.S)
+    return text
+
+
 def drop_author_notes(text):
     """刪除含「撰寫：」的引用區塊（各章開頭給組員看的說明）。"""
     out, block = [], []
@@ -99,6 +108,20 @@ def html_scripts_to_pandoc(text):
     text = re.sub(r"<sub>(.*?)</sub>", lambda m: conv(m, "~"), text)
     text = re.sub(r"<sup>(.*?)</sup>", lambda m: conv(m, "^"), text)
     return text
+
+
+def break_long_code(text):
+    """長檔名、路徑（`outputs/tables/...`）在 Word 裡不能斷行，會把同段文字撐成字距很大的分散對齊；
+    在 / 與 _ 後面插入零寬空白，讓它可以自然換行（畫面上看不出差別）。程式碼區塊不處理。"""
+    out, in_fence = [], False
+    for line in text.split("\n"):
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+        elif not in_fence:
+            line = re.sub(r"`([^`\n]{16,})`",
+                          lambda m: "`" + re.sub(r"([/_])", "\\1\u200b", m.group(1)) + "`", line)
+        out.append(line)
+    return "\n".join(out)
 
 
 def disp_len(s):
@@ -198,7 +221,10 @@ def main():
             parts.append(f"# {title}\n\n（待撰寫）\n")
             continue
         text = f.read_text(encoding="utf-8-sig")
-        text = set_table_widths(html_scripts_to_pandoc(drop_author_notes(text)))
+        text = break_long_code(set_table_widths(html_scripts_to_pandoc(drop_author_notes(apply_word_markers(text)))))
+        if prefix == "參考資料":   # 參考資料含長網址，改用靠左、首行凸排的「Reference Text」樣式，避免字距被撐開
+            head, _, body = text.partition("\n")
+            text = head + "\n\n::: {custom-style=\"Reference Text\"}\n" + body.strip() + "\n:::\n"
         parts.append(text.strip() + "\n")
         print(f"  納入 {f.name}")
 
