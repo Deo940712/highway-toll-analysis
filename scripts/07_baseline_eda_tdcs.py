@@ -124,10 +124,10 @@ def heatmap(p, road, fname):
                            "#cce3fd", "#f5f9ff"])
     cmap.set_bad("#e0e0e0")
     norm = BoundaryNorm(bounds, cmap.N)
-    fig, axes = plt.subplots(2, 2, figsize=(12, 9), sharex=True)
+    fig, axes = plt.subplots(2, 3, figsize=(16, 9), sharex=True)
     mins = []
     for i, dirn in enumerate(["南下", "北上"]):
-        for j, dt in enumerate(["平日", "連續假期"]):
+        for j, dt in enumerate(DAY_TYPES):   # 平日／一般假日／連續假期，與日期表三種日別一致
             ax = axes[i, j]
             z = p[(p["road"] == road) & (p["direction"] == dirn) & (p["day_type"] == dt)]
             m = z.pivot_table(index="km", columns="time_slot", values="mean_speed_kmh")
@@ -152,9 +152,9 @@ def heatmap(p, road, fname):
     cb.ax.set_yticklabels([str(b) for b in bounds[1:-1]])
     cb.set_label("小客車平均車速（km/h），越深越慢", color=INK2)
     cb.outline.set_visible(False)
-    fig.suptitle(f"{road}「門架 × 時段」車速：平日與端午連假", x=0.06, ha="left", y=0.98,
+    fig.suptitle(f"{road}「門架 × 時段」車速：平日、一般假日與端午連假", x=0.06, ha="left", y=0.98,
                  fontsize=14, fontweight="bold")
-    fig.text(0.06, 0.035, "資料：TDCS M05A，113 年 5/25–6/24；連續假期為端午節 6/8–6/10。每格為該門架起算主線路段的 15 分鐘平均車速，灰色為無資料。",
+    fig.text(0.06, 0.035, "資料：TDCS M05A，113 年 5/25–6/24；一般假日為連假以外的週六、日（8 天），連續假期為端午節 6/8–6/10。每格為該門架起算主線路段的 15 分鐘平均車速，灰色為無資料。",
              fontsize=8.5, color=INK2)
     save(fig, fname)
     return mins
