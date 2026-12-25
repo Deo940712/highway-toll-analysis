@@ -274,10 +274,11 @@ def fairness_vehicle(df, label, case):
         "方案": label, "彈性情境": case, "車種": r.index.map(C.VEHICLE_NAMES),
         "每車公里負擔_現行": (r.rev0 / r.vkm0).round(3).values,
         "每車公里負擔_方案": (r.rev1 / r.vkm1).round(3).values,
+        # 變化率以未進位的負擔計算；先進位到小數 3 位再相除，誤差會與變化率本身（約 0.1%）一樣大
+        "負擔變化率": ((r.rev1 / r.vkm1) / (r.rev0 / r.vkm0) - 1).round(4).values,
     })
     out = out.set_index("車種").loc[[C.VEHICLE_NAMES[v] for v in C.VEHICLE_NAMES if v in r.index]].reset_index()
-    out = out[["方案", "彈性情境", "車種", "每車公里負擔_現行", "每車公里負擔_方案"]]
-    out["負擔變化率"] = (out.每車公里負擔_方案 / out.每車公里負擔_現行 - 1).round(4)
+    out = out[["方案", "彈性情境", "車種", "每車公里負擔_現行", "每車公里負擔_方案", "負擔變化率"]]
     return out
 
 

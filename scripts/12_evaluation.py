@@ -463,7 +463,7 @@ def build_fairness_c_distance(c05: pd.DataFrame, mid_case: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def build_pilot_kpis(c03: pd.DataFrame, mid_case: str, lo_case: str) -> pd.DataFrame:
+def build_pilot_kpis(c03: pd.DataFrame, c04: pd.DataFrame, mid_case: str, lo_case: str) -> pd.DataFrame:
     """依據方案 A 模擬結果建立試辦成效指標、監測頻率與退場門檻表。"""
     a_mid = c03[(c03["方案"] == "方案A") & (c03["彈性情境"] == mid_case)].iloc[0]
     a_lo = c03[(c03["方案"] == "方案A") & (c03["彈性情境"] == lo_case)].iloc[0]
@@ -472,6 +472,8 @@ def build_pilot_kpis(c03: pd.DataFrame, mid_case: str, lo_case: str) -> pd.DataF
     spd_lo = float(a_lo["加價時段平均車速_方案"])
     div_mid = int(round(float(a_mid["每日改道或取消車次"])))
     div_lo = int(round(float(a_lo["每日改道或取消車次"])))
+    fair = c04[(c04["方案"] == "方案A") & (c04["彈性情境"] == mid_case)]
+    fair_max = fair.loc[fair["負擔變化率"].idxmax()]
 
     rows = [
         {
@@ -517,7 +519,7 @@ def build_pilot_kpis(c03: pd.DataFrame, mid_case: str, lo_case: str) -> pd.DataF
         {
             "評估構面": "用路公平與民意",
             "成效指標": "各車種負擔變動（尤其國道客運大客車）與陳情件數",
-            "模擬預期目標_方案A": "各車種每車公里平均負擔增幅 ≤ 0.22%（大客車最高）",
+            "模擬預期目標_方案A": f"各車種每車公里平均負擔增幅 ≤ {fair_max['負擔變化率'] * 100:.2f}%（{fair_max['車種']}最高）",
             "資料來源與監測頻率": "高公局 1968 客服與交通部民意信箱／每月彙整",
             "預警與調整條件": "大客車營運成本爭議升溫 → 研議國道客運尖峰豁免加價或維持原費率以鼓勵公共運輸",
             "退場條件": "重大社會爭議或立法院決議要求檢討 → 依程序辦理公告退場",
@@ -839,7 +841,7 @@ def main() -> None:
     t3 = build_pilot_corridors(data["c01"], data["b_cluster"], data["b_shift"])
     t4 = build_fairness_vehicle(data["c04"], mid_case)
     t5 = build_fairness_c_distance(data["c05"], mid_case)
-    t6 = build_pilot_kpis(data["c03"], mid_case, lo_case)
+    t6 = build_pilot_kpis(data["c03"], data["c04"], mid_case, lo_case)
 
     saved_tables = [
         save_csv(t1, "E_01_方案收入底線檢核.csv"),

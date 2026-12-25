@@ -44,7 +44,7 @@
 ├── outputs/
 │   ├── figures/             圖 A_fig1–9、B_fig1–8、C_fig1–8、E_fig1–2
 │   └── tables/              檢核、清洗紀錄與各章結果表（A：etc_*／eda_*／tdcs_*；B_*；C_*；E_*）
-├── report/                  第四～十一章、附錄資料字典、附錄程式說明（Markdown）
+├── report/                  摘要、第一～十一章、參考資料、附錄資料字典、附錄程式說明（Markdown）
 └── slides/                  簡報第 1–5 段投影片與講稿、18 張整合簡報（.pptx）與產生腳本
 ```
 
